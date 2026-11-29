@@ -98,7 +98,6 @@
     <p class="loc" id="loc"></p>
     <div class="cta">
       <a class="btn primary" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn Profile</a>
-      <a class="btn" id="ghBtn" href="#" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -140,14 +139,6 @@
 
   <section id="education"><h2>Education</h2><div class="card" id="eduCard"></div></section>
 
-  <section id="howto">
-    <h2>How to update this page</h2>
-    <div class="card howto">
-      <p style="margin:0 0 8px">Everything on this page comes from one file: <code>portfolio-dynamic/data.json</code> in this repo (branch <code>dynamic-portfolio</code>).</p>
-      <p style="margin:0 0 8px"><strong>New certificate:</strong> copy a block inside <code>"certifications"</code>, change the name/dates, and paste your Credly badge image URL into <code>"badgeImage"</code> — the real badge picture will appear automatically. Leave it empty and a clean text badge is shown instead.</p>
-      <p style="margin:0"><strong>New study goal:</strong> copy a block inside <code>"currentlyPreparing"</code> — set the title, provider, target date and progress (0–100). Commit the file and the page updates itself. No HTML editing, ever.</p>
-    </div>
-  </section>
 
   <footer>
     <span id="footName"></span>
@@ -168,7 +159,6 @@
     document.getElementById('headline').textContent = d.headline;
     document.getElementById('loc').textContent = d.location + " · " + d.employer;
     var li = document.getElementById('liBtn'); li.href = d.links.linkedin;
-    var gh = document.getElementById('ghBtn'); gh.href = d.links.github; gh.textContent = "GitHub — " + d.links.githubHandle;
     document.getElementById('stats').innerHTML = (d.stats||[]).map(function(s){
       return '<div class="stat"><div class="num">'+esc(s.value)+'</div><div class="lbl">'+esc(s.label)+'</div></div>';
     }).join('');
